@@ -1,0 +1,306 @@
+/* --- Estilos base del cuerpo de la pagina --- */
+body {
+  font-family: 'Montserrat', sans-serif; /* Establece la tipografia principal de toda la pagina */
+  background-color: #F4F7FA; /* Define el color de fondo gris claro */
+}
+
+
+/* --- Estilos del panel del menu lateral --- */
+.menu {
+  position: fixed; /* Lo fija en la pantalla para que no se mueva con el scroll */
+  right: -250px; /* Lo esconde 250px fuera de la pantalla a la derecha por defecto */
+  width: 250px; /* Le da un ancho de 250px */
+  background: white; /* Le da un fondo blanco */
+  transition: right 0.4s ease; /* Anima la propiedad 'right' para un deslizamiento suave */
+  z-index: 1000; /* Se asegura de que este por encima de la mayoria del contenido */
+  top: 80px; /* Lo baja 80px desde arriba (para no tapar la toolbar) */
+  height: calc(100vh - 80px); /* Le da una altura que es "toda la pantalla MENOS 80px" */
+}
+
+/* --- Estilo del menu cuando esta abierto --- */
+.menu.open {
+  right: 0; /* Mueve el menu a la posicion 0 (visible) cuando tiene la clase '.open' */
+}
+
+/* --- Estilo de los enlaces dentro del menu --- */
+.menu ul li a {
+  color: #696969; /* Establece el color del texto de los enlaces */
+  text-decoration: none; /* Quita el subrayado por defecto de los enlaces */
+  font-size: 1.1rem; /* Define el tamanio de la fuente */
+}
+
+/* --- Estilo de los enlaces del menu al pasar el mouse --- */
+.menu ul li a:hover {
+  text-decoration: underline; /* Agrega un subrayado cuando el mouse esta encima */
+  color: #696969; /* Mantiene el mismo color de texto */
+}
+
+/* --- Transicion del contenedor principal --- */
+#principal .container {
+  transition: padding-right 0.4s ease; /* Anima el 'padding' para que el empuje del menu sea suave */
+}
+
+/* --- Estilo del contenedor principal con el menu abierto --- */
+#principal.menu-abierto .container {
+  padding-right: 250px; /* Aniade un espacio a la derecha de 250px (ancho del menu) para "empujar" el contenido */
+}
+
+/* --- Anulacion de columnas de Bootstrap con el menu abierto --- */
+#principal.menu-abierto #contactList .col-md-3 {
+  flex-basis: 33.3333%; /* Anula el 25% (4 col) de .col-md-3 y lo fuerza a 33.33% (3 col) */
+  max-width: 33.3333%; /* Asegura que el ancho no supere el 33.33% */
+}
+
+/* --- Estilo base de las tarjetas de contacto --- */
+#contactList .card {
+  display: flex; /* Activa Flexbox para el layout interno */
+  flex-direction: column; /* Apila los elementos internos verticalmente */
+  align-items: flex-start; /* Alinea los elementos a la izquierda */
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1); /* Agrega una sombra sutil */
+  border: none; /* Quita cualquier borde por defecto */
+  padding: 15px; /* Aniade espacio interno (aire) a la tarjeta */
+  margin-bottom: 20px; /* Aniade espacio debajo de cada tarjeta */
+  transition: transform 0.2s; /* Anima la propiedad 'transform' (para el hover) */
+}
+
+/* --- Efecto hover de las tarjetas de contacto --- */
+#contactList .card:hover {
+  transform: scale(1.03); /* Hace la tarjeta ligeramente mas grande al pasar el mouse */
+}
+
+/* --- Estilo de la imagen del contacto --- */
+.contact-img {
+  width: 70px; /* Fija el ancho de la imagen */
+  height: 70px; /* Fija el alto de la imagen */
+  object-fit: cover; /* Evita que la imagen se distorsione (la recorta si es necesario) */
+  margin-right: 10px; /* Aniade espacio a la derecha de la imagen */
+  border-radius: 8px; /* Redondea las esquinas de la imagen (8px = cuadrado redondeado) */
+}
+
+/* --- Contenedor de la informacion de texto en la tarjeta --- */
+.contact-info {
+  text-align: left; /* Alinea el texto a la izquierda */
+  width: 100%; /* Asegura que ocupe todo el ancho de la tarjeta */
+}
+
+/* --- Estilo del titulo (Nombre Corto) en la tarjeta --- */
+#contactList .contact-main h6 {
+  font-weight: 600; /* Le da un grosor semi-negrita */
+  margin-top: 10px; /* Aniade espacio por encima */
+  color: #1D3D6A !important; /* Fija el color a azul marino (¡forzado!) */
+}
+
+/* --- Estilo de los parrafos (telefono, correo) en la tarjeta --- */
+#contactList .contact-info p {
+  margin: 2px 0; /* Aniade un pequenio espacio vertical */
+  font-size: 0.9rem; /* Reduce ligeramente el tamanio de la fuente */
+  color: #696969 !important; /* Fija el color a gris (¡forzado!) */
+}
+
+/* --- Contenedor del encabezado de la tarjeta (imagen + titulo) --- */
+.contact-main {
+  display: flex; /* Activa Flexbox */
+  align-items: center; /* Centra verticalmente la imagen y el titulo */
+  gap: 10px; /* Aniade un espacio de 10px entre la imagen y el titulo */
+}
+
+/* --- Estilo del Nombre Completo en la tarjeta --- */
+#contactList .contact-fullname {
+  font-size: 0.95rem; /* Tamanio de fuente ligeramente mas pequenio */
+  font-weight: 500; /* Grosor medio */
+  margin-top: 5px; /* Espacio superior */
+  color: #696969 !important; /* Fija el color a gris (forzado!) */
+}
+
+/* --- Contenedor de los iconos (editar, eliminar) --- */
+.contact-actions {
+  display: flex; /* Activa Flexbox */
+  justify-content: center; /* Centra los iconos horizontalmente */
+  gap: 15px; /* Aniade espacio entre los iconos */
+  margin-top: 10px; /* Aniade espacio por encima */
+  width: 100%; /* Ocupa todo el ancho para que el centrado funcione bien */
+}
+
+/* --- Estilo del checkbox de seleccion (oculto) --- */
+.card-select {
+  position: absolute; /* Lo saca del flujo normal para posicionarlo en la esquina */
+  top: 10px; /* Lo posiciona a 10px de arriba */
+  left: 10px; /* Lo posiciona a 10px de la izquierda */
+  display: none; /* Lo oculta por defecto */
+}
+
+/* --- Estilo para mostrar el checkbox --- */
+.seleccion-activa .card-select {
+  display: block; /* Muestra el checkbox cuando el contenedor tiene la clase '.seleccion-activa' */
+}
+
+/* --- Estilo de la barra de busqueda --- */
+#searchInput {
+  position: absolute; /* Lo saca del flujo para centrarlo absolutamente */
+  left: 50%; /* Lo mueve al 50% de la izquierda */
+  transform: translateX(-50%); /* Lo regresa 50% de su propio ancho (el truco para centrar) */
+  width: 50%; /* Ancho del 50% del contenedor */
+  max-width: 500px; /* Ancho maximo de 500px */
+  text-align: center; /* Centra el texto (placeholder) dentro de la barra */
+  border-radius: 50rem; /* Lo hace super redondeado (forma de pildora) */
+}
+
+/* --- Estilo del texto 'Bienvenido' en la toolbar --- */
+.navbar h5 {
+  line-height: 1.2; /* Ajusta el espacio entre lineas (para "Bienvenido" y "Juan") */
+  color: #696969; /* Fija el color del texto 'Bienvenido' a gris */
+}
+
+/* --- Estilo de la barra de navegacion (Toolbar) --- */
+nav.navbar {
+  height: 80px; /* Fija una altura de 80px */
+  position: sticky; /* Hace que se "pegue" en la parte superior al hacer scroll */
+  top: 0; /* Define que se pegue en la parte superior (Y=0) */
+  z-index: 1010; /* Se asegura de que este por encima del menu (que es 1000) */
+}
+
+/* --- Estilo del nombre del usuario ("Juan") --- */
+#userName {
+  display: block; /* Lo convierte en bloque para que ocupe su propia linea (debajo de "Bienvenido") */
+  font-weight: 700; /* Lo pone en negrita */
+  font-size: 1.1rem; /* Aumenta el tamanio de la fuente */
+  color: #1D3D6A; /* Fija el color a azul marino */
+}
+
+/* --- Fondo azul del Login --- */
+.login-bg {
+  background: linear-gradient(to bottom, #0d6efd, #0a58ca); /* Crea un degradado azul vertical */
+  display: flex; /* Activa Flexbox (para centrar la tarjeta blanca) */
+}
+
+/* --- Tarjeta blanca del Login --- */
+.login-card {
+  background: white; /* Fondo blanco */
+  border-radius: 20px; /* Esquinas muy redondeadas */
+  padding: 30px; /* Espacio interno */
+  width: 100%; /* Ancho completo (limitado por el max-width) */
+  max-width: 400px; /* Ancho maximo de 400px */
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1); /* Sombra sutil */
+}
+
+/* --- Inputs dentro del Login --- */
+.login-card .form-control {
+  border-radius: 20px; /* Esquinas redondeadas */
+}
+
+/* --- Boton dentro del Login --- */
+.login-card .btn {
+  border-radius: 20px; /* Esquinas redondeadas */
+  background-color: #4FB3BF; /* Color turquesa personalizado */
+  border-color: #4FB3BF; /* Color del borde igual al fondo */
+}
+
+/* --- Alineacion de texto en el Login --- */
+.login-card h3, .login-card p, #loginError {
+  text-align: left; /* Asegura que el texto este alineado a la izquierda */
+}
+
+
+/* --- MODAL PERSONALIZADO --- */
+
+/* --- Define el ancho del modal compacto --- */
+.modal-compacto {
+  max-width: 520px; /* Fija el ancho maximo del modal a 520px */
+}
+
+/* --- Estilo del contenedor principal del modal --- */
+.modal-compacto .modal-content {
+  border: none; /* Quita el borde de Bootstrap */
+  border-radius: 16px; /* Redondea las esquinas del modal */
+  box-shadow: 0px 5px 20px rgba(0,0,0,0.15); /* Sombra mas pronunciada */
+}
+
+/* --- Estilo del encabezado del modal --- */
+.modal-header-custom {
+  display: flex; /* Activa Flexbox */
+  justify-content: space-between; /* Pone el titulo a la izquierda y la 'X' a la derecha */
+  align-items: center; /* Centra verticalmente el titulo y la 'X' */
+  padding: 24px 32px 16px 32px; /* Espaciado interno (arriba, lados, abajo) */
+  border-bottom: 1px solid #E0E0E0; /* Linea gris de separacion */
+}
+
+/* --- Estilo del titulo del modal --- */
+.modal-title-custom {
+  font-family: 'Montserrat', sans-serif; /* Asegura la fuente correcta */
+  font-weight: 600; /* Grosor semi-negrita */
+  font-size: 18px; /* Tamanio de fuente */
+  color: #1D3D6A; /* Color azul marino */
+}
+
+/* --- Estilo del cuerpo del modal --- */
+.modal-body-custom {
+  padding: 24px 32px; /* Espaciado interno */
+}
+
+/* --- Estilo de las etiquetas (Telefono, Correo...) --- */
+.form-label-custom {
+  font-family: 'Montserrat', sans-serif; /* Asegura la fuente correcta */
+  font-weight: 500; /* Grosor medio */
+  font-size: 14px; /* Tamanio de fuente */
+  color: #1D3D6A; /* Color azul marino */
+  display: block; /* Lo hace un bloque (para que 'text-align' funcione) */
+  text-align: right; /* Alinea el texto a la derecha */
+  padding-right: 12px; /* Aniade un pequenio espacio para que no se pegue al input */
+}
+
+/* --- Estilo de los inputs dentro del modal --- */
+.modal-body-custom .form-control {
+  border-radius: 8px; /* Esquinas redondeadas (8px) */
+  border: 1px solid #E0E0E0; /* Borde gris claro */
+  background-color: #F4F7FA; /* Fondo gris muy claro (como el de la pagina) */
+}
+
+/* --- Estilo del texto placeholder (Nombre, Apellido...) --- */
+.modal-body-custom .form-control::placeholder {
+  color: #696969; /* Color gris para el texto de ayuda */
+}
+
+/* --- Alineacion del boton Guardar --- */
+.modal-body-custom .row.mt-3 .col-8 {
+  text-align: right; /* Alinea el contenido de esta columna (el boton) a la derecha */
+}
+
+/* --- Estilo del pie de pagina del modal --- */
+.modal-footer-custom {
+  display: flex; /* Activa Flexbox */
+  justify-content: flex-start; /* Alinea los elementos (boton Regresar) a la izquierda */
+  align-items: center; /* Centra verticalmente */
+  padding: 16px 32px 24px 32px; /* Espaciado interno */
+}
+
+/* --- Estilo del boton "Regresar" --- */
+.btn-regresar {
+  font-family: 'Montserrat', sans-serif; /* Asegura la fuente correcta */
+  font-weight: 500; /* Grosor medio */
+  font-size: 16px; /* Tamanio de fuente */
+  color: #696969; /* Color gris */
+  background: none; /* Sin fondo */
+  border: none; /* Sin borde */
+  display: flex; /* Activa Flexbox (para alinear el icono y el texto) */
+  align-items: center; /* Centra verticalmente */
+  gap: 8px; /* Espacio entre el icono y el texto */
+}
+
+/* --- Estilo del boton "Guardar" --- */
+.btn-guardar {
+  font-family: 'Montserrat', sans-serif; /* Asegura la fuente correcta */
+  font-weight: 500; /* Grosor medio */
+  font-size: 16px; /* Tamanio de fuente */
+  border-radius: 8px !important; /* Esquinas redondeadas*/
+  padding: 10px 24px; /* Espaciado interno (lo hace mas grande) */
+  background-color: #4FB3BF !important; /* Color turquesa*/
+  border-color: #4FB3BF !important; /* Color del borde*/
+}
+
+input[type="file"]::-webkit-file-upload-text {
+    visibility: hidden;
+}
+
+input[type="file"]::file-selector-button {
+    visibility: visible;
+}
